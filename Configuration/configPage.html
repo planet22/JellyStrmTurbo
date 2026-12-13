@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>StrmTurbo</title></head>
+<body>
+<div id="StrmTurboConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+  <div data-role="content">
+    <div class="content-primary">
+      <form class="strmTurboForm">
+        <h2>StrmTurbo</h2>
+        <div class="checkboxContainer checkboxContainer-withDescription">
+          <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="EnableDirectPlay" /><span>Force Direct Play for remote strm sources</span></label>
+        </div>
+        <div class="checkboxContainer checkboxContainer-withDescription">
+          <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="DisableTranscoding" /><span>Disable transcoding for those sources</span></label>
+        </div>
+        <div class="checkboxContainer checkboxContainer-withDescription">
+          <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="AllowDirectStream" /><span>Also allow Direct Stream (fallback for clients that need it)</span></label>
+        </div>
+        <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+      </form>
+    </div>
+  </div>
+  <script type="text/javascript">
+    (function () {
+      var id = '3f0c6b52-8f0e-4a8e-9a57-5d2f1c7e4b19';
+      var page = document.querySelector('#StrmTurboConfigPage');
+      var keys = ['EnableDirectPlay', 'DisableTranscoding', 'AllowDirectStream'];
+      page.addEventListener('pageshow', function () {
+        ApiClient.getPluginConfiguration(id).then(function (c) {
+          keys.forEach(function (k) { page.querySelector('#' + k).checked = !!c[k]; });
+        });
+      });
+      page.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        ApiClient.getPluginConfiguration(id).then(function (c) {
+          keys.forEach(function (k) { c[k] = page.querySelector('#' + k).checked; });
+          ApiClient.updatePluginConfiguration(id, c).then(Dashboard.processPluginConfigurationUpdateResult);
+        });
+      });
+    })();
+  </script>
+</div>
+</body>
+</html>
