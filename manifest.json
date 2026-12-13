@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "3f0c6b52-8f0e-4a8e-9a57-5d2f1c7e4b19",
+    "name": "StrmTurbo",
+    "description": "Passes remote .strm URLs straight to the client for Direct Play instead of proxying or transcoding through the server.",
+    "overview": "Direct Play for remote .strm sources.",
+    "owner": "planet22",
+    "category": "General",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "Initial release. Marks remote HTTP(S) strm sources as Direct Play and optionally disables transcoding/Direct Stream.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/planet22/JellyStrmTurbo/releases/download/v1.0.0.0/strmturbo_1.0.0.0.zip",
+        "checksum": "98a6a670121acf2969cc8b6cf3b953bc",
+        "timestamp": "2026-12-13T00:00:00.0000000Z"
+      }
+    ]
+  }
+]
