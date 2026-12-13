@@ -24,13 +24,31 @@ Built against Jellyfin 12.0.0 (.NET 10).
 - **Disable transcoding for those sources** (default on)
 - **Also allow Direct Stream** (default off)
 
+## Installation
+
+### Via plugin repository (recommended)
+
+1. In Jellyfin, go to **Dashboard → Plugins → Repositories**
+2. Add a new repository with this manifest URL:
+   ```
+   https://github.com/planet22/JellyStrmTurbo/raw/main/manifest.json
+   ```
+3. Go to **Dashboard → Plugins → Catalog**, find **StrmTurbo**, and install it
+4. Restart Jellyfin
+
+### Manual install
+
+1. Create a new folder `StrmTurbo` in Jellyfin's `plugins` directory
+2. Place `Jellyfin.Plugin.StrmTurbo.dll` (from the release zip or a build) into this folder
+3. Restart Jellyfin
+
 ## Build
 
 ```
 dotnet build -c Release
 ```
 
-Copy `bin/Release/net10.0/Jellyfin.Plugin.StrmTurbo.dll` into a `StrmTurbo` folder under Jellyfin's `plugins` directory and restart.
+The DLL is written to `bin/Release/net10.0/`.
 
 ## Status
 
